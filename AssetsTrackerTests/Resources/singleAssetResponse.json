@@ -1,0 +1,19 @@
+{
+  "data": [
+    {
+      "id": "bitcoin",
+      "rank": "1",
+      "symbol": "BTC",
+      "name": "Bitcoin",
+      "supply": "19847137.0000000000000000",
+      "maxSupply": "21000000.0000000000000000",
+      "marketCapUsd": "1646366387780.3811246461127021",
+      "volumeUsd24Hr": "6515772312.0370362999059538",
+      "priceUsd": "82952.3365400451019533",
+      "changePercent24Hr": "-1.1826621166945931",
+      "vwap24Hr": "83656.6532564601097585",
+      "explorer": "https://blockchain.info/"
+    }
+  ],
+  "timestamp": 1743878699919
+}
