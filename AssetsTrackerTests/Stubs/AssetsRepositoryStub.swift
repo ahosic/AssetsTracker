@@ -13,6 +13,7 @@ final class AssetsRepositoryStub: AssetsRepository {
     
     var assets: [Asset]
     var rate: Rate?
+    var thrownError: Error?
     
     init(assets: [Asset] = [.fixture()], rate: Rate = .fixture()) {
         self.assets = assets
@@ -20,13 +21,20 @@ final class AssetsRepositoryStub: AssetsRepository {
     }
     
     func fetchAssets(forceRefresh: Bool = false) async throws -> [Asset] {
-        return await Task.detached {
+        return try await Task.detached {
+            if let thrownError = self.thrownError {
+                throw thrownError
+            }
             return self.assets
         }.value
     }
     
     func fetchRate(id: CurrencyId, forceRefresh: Bool) async throws -> Rate? {
-        return await Task.detached {
+        return try await Task.detached {
+            if let thrownError = self.thrownError {
+                throw thrownError
+            }
+            
             return self.rate
         }.value
     }

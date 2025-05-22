@@ -11,6 +11,9 @@ struct MainTabView: View {
     
     let assetsRepository: AssetsRepository
     
+    @Environment(SecretsManager.self)
+    private var secretsManager
+    
     @StateObject
     var favoritesViewModel: FavoritesViewModel
     
@@ -32,12 +35,19 @@ struct MainTabView: View {
                     Image(systemName: "star")
                     Text("Favorites")
                 }
+            
+            SettingsView(secretsManager: secretsManager)
+                .tabItem {
+                    Image(systemName: "gearshape.fill")
+                    Text("Settings")
+                }
         }
     }
 }
 
 #Preview {
-    let assetsRepository = RemoteAssetsRepository(networkController: NetworkController(),
+    let assetsRepository = RemoteAssetsRepository(secretsManager: .fixture(),
+                                                  networkController: NetworkController(),
                                                   assets: [.fixture()])
     MainTabView(assetsRepository: assetsRepository)
 }

@@ -9,15 +9,16 @@ import SwiftUI
 
 @main
 struct AssetsTrackerApp: App {
-    
-    static let environment: Environment = .development
-    
+        
     private let networkController: NetworkControllerProtocol
     private let assetsRepository: AssetsRepository
+    private let secretsManager: SecretsManager
     
     init() {
+        secretsManager = SecretsManager()
         networkController = NetworkController()
-        assetsRepository = RemoteAssetsRepository(networkController: networkController)
+        assetsRepository = RemoteAssetsRepository(secretsManager: secretsManager,
+                                                  networkController: networkController)
         
         // Fix transparent tab bar
         let appearance = UITabBarAppearance()
@@ -29,6 +30,7 @@ struct AssetsTrackerApp: App {
     var body: some Scene {
         WindowGroup {
             MainTabView(assetsRepository: assetsRepository)
+                .environment(secretsManager)
         }
     }
 }

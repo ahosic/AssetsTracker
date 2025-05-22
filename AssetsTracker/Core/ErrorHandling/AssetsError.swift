@@ -11,4 +11,6 @@ enum AssetsError: Error {
     case invalidUrl
     case networkRequestFailed
     case invalidSetup
+    case secretEncodingFailed
+    case secretNotAvailable
 }

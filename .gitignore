@@ -28,3 +28,6 @@ IDEWorkspaceChecks.plist
 # .swiftpm
 
 .build/
+
+# Custom
+AssetsTrackerTests/*/*.swift.plist

@@ -20,4 +20,16 @@ extension AlertItem {
         message: "Please try again later.",
         dismissButton: .default(Text("OK"))
     )
+    
+    static let noAPIKeySet = AlertItem(
+        title: "No API key set",
+        message: "Please set your API key in the settings.",
+        dismissButton: .default(Text("OK"))
+    )
+    
+    static let savingAPIKeyFailed = AlertItem(
+        title: "Saving API key failed",
+        message: "Please try again later.",
+        dismissButton: .default(Text("OK"))
+    )
 }

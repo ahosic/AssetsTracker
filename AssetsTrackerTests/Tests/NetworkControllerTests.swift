@@ -21,7 +21,7 @@ final class NetworkControllerTests {
         let networkController = NetworkController(urlSession: session)
         
         // When
-        let response: AssetsResponse = try await networkController.fetchWithRetry(.getAssets())
+        let response: AssetsResponse = try await networkController.fetchWithRetry(.getAssets(apiKey: ""))
         let assets = response.data
         
         // Then
@@ -37,7 +37,7 @@ final class NetworkControllerTests {
         let networkController = NetworkController(urlSession: session)
         
         // When
-        let response: AssetsResponse = try await networkController.fetchWithRetry(.getAssets())
+        let response: AssetsResponse = try await networkController.fetchWithRetry(.getAssets(apiKey: ""))
         
         // Then
         let expectedResponse = AssetsResponse(data: [
@@ -63,7 +63,7 @@ final class NetworkControllerTests {
         let networkController = NetworkController(urlSession: session)
         
         // When
-        let response: AssetsResponse = try await networkController.fetchWithRetry(.getAssets(), maxAttempts: 3)
+        let response: AssetsResponse = try await networkController.fetchWithRetry(.getAssets(apiKey: ""), maxAttempts: 3)
         
         // Then
         let expectedResponse = AssetsResponse(data: [
@@ -91,7 +91,7 @@ final class NetworkControllerTests {
         
         await #expect(throws: Error.self) {
             // When
-            let response: AssetsResponse = try await networkController.fetchWithRetry(.getAssets(), maxAttempts: 3)
+            let response: AssetsResponse = try await networkController.fetchWithRetry(.getAssets(apiKey: ""), maxAttempts: 3)
         }
         
         // Then

@@ -52,7 +52,8 @@ struct FavoritesView: View {
 }
 
 #Preview {
-    let assetsRepository = RemoteAssetsRepository(networkController: NetworkController(),
+    let assetsRepository = RemoteAssetsRepository(secretsManager: .fixture(),
+                                                  networkController: NetworkController(),
                                                   assets: [.fixture()])
     let favoritesStore = FavoritesViewModel(assetsRepository: assetsRepository)
     

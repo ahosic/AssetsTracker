@@ -19,10 +19,12 @@ final actor RemoteAssetsRepository: AssetsRepository {
     private var fetchAssetsTask: Task<AssetsResponse, Error>?
     private var fetchRatesTask: Task<SingleRateResponse, Error>?
     
+    private let secretsManager: SecretsManager
     private let networkController: NetworkControllerProtocol
     private let defaultMaxAttempts = 3
     
-    init(networkController: NetworkControllerProtocol, assets: [Asset] = []) {
+    init(secretsManager: SecretsManager, networkController: NetworkControllerProtocol, assets: [Asset] = []) {
+        self.secretsManager = secretsManager
         self.networkController = networkController
         self.assets = assets
     }
@@ -41,7 +43,8 @@ final actor RemoteAssetsRepository: AssetsRepository {
         }
         
         let newFetchAssetsTask: Task<AssetsResponse, Error> = Task {
-            try await networkController.fetchWithRetry(.getAssets(), maxAttempts: defaultMaxAttempts)
+            let apiKey = try await retrieveApiKey()
+            return try await networkController.fetchWithRetry(.getAssets(apiKey: apiKey), maxAttempts: defaultMaxAttempts)
         }
         
         fetchAssetsTask = newFetchAssetsTask
@@ -66,7 +69,8 @@ final actor RemoteAssetsRepository: AssetsRepository {
         }
         
         let newFetchRatesTask: Task<SingleRateResponse, Error> = Task {
-            try await networkController.fetchWithRetry(.getRate(id: id.rawValue), maxAttempts: defaultMaxAttempts)
+            let apiKey = try await retrieveApiKey()
+            return try await networkController.fetchWithRetry(.getRate(id: id.rawValue, apiKey: apiKey), maxAttempts: defaultMaxAttempts)
         }
         
         fetchRatesTask = newFetchRatesTask
@@ -76,5 +80,13 @@ final actor RemoteAssetsRepository: AssetsRepository {
         self.rate = rate
         
         return rate
+    }
+    
+    private func retrieveApiKey() async throws -> String {
+        guard let apiKey = await secretsManager[.coinCapApiKey] else {
+            throw AssetsError.secretNotAvailable
+        }
+        
+        return apiKey
     }
 }

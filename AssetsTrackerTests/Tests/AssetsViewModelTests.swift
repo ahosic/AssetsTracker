@@ -70,5 +70,25 @@ struct AssetsViewModelTests {
                                              Asset.fixture(rank: 4),
                                              Asset.fixture(rank: 2)])
     }
+    
+    @Test("Fetching data without API key sets alert item")
+    @MainActor
+    func fetchingDataWithoutApiKeySetsAlertItem() async throws {
+        // Given
+        let repository = AssetsRepositoryStub()
+        repository.thrownError = AssetsError.secretNotAvailable
+        
+        let viewModel = AssetsViewModel(assetsRepository: repository,
+                                        selectedFilter: .topWorst)
+        
+        // When
+        await viewModel.fetchData()
+        
+        // Then
+        let refAlertItem = AlertItem.noAPIKeySet
+        
+        #expect(viewModel.alertItem?.title == refAlertItem.title)
+        #expect(viewModel.alertItem?.message == refAlertItem.message)
+    }
 }
 

@@ -14,7 +14,7 @@ struct RemoteAssetsRepositoryTests {
     @Test("Fetching assets is successful")
     func fetchingAssetsIsSuccessful() async throws {
         // Given
-        let repository = RemoteAssetsRepository(networkController: NetworkControllerStub(responseData: AssetsResponse.fixture()))
+        let repository = makeRepository(networkController: NetworkControllerStub(responseData: AssetsResponse.fixture()))
         
         // When
         let assets = try await repository.fetchAssets()
@@ -27,7 +27,7 @@ struct RemoteAssetsRepositoryTests {
     @Test("Fetching assets stores assets in repository")
     func fetchingAssetsStoresAssetsInRepository() async throws {
         // Given
-        let repository = RemoteAssetsRepository(networkController: NetworkControllerStub(responseData: AssetsResponse.fixture()))
+        let repository = makeRepository(networkController: NetworkControllerStub(responseData: AssetsResponse.fixture()))
         
         // When
         _ = try await repository.fetchAssets()
@@ -41,7 +41,7 @@ struct RemoteAssetsRepositoryTests {
     func fetchingAssetsLocallyWhenTheyHaveBeenAlreadyLoaded() async throws {
         // Given
         let networkStub = NetworkControllerStub(responseData: AssetsResponse.fixture())
-        let repository = RemoteAssetsRepository(networkController: networkStub)
+        let repository = makeRepository(networkController: networkStub)
         _ = try await repository.fetchAssets() // Prefetching
         
         // When
@@ -56,7 +56,7 @@ struct RemoteAssetsRepositoryTests {
     func fetchingAssetsFromRemoteForcefully() async throws {
         // Given
         let networkStub = NetworkControllerStub(responseData: AssetsResponse.fixture())
-        let repository = RemoteAssetsRepository(networkController: networkStub)
+        let repository = makeRepository(networkController: networkStub)
         _ = try await repository.fetchAssets() // Prefetching
         
         // When
@@ -70,7 +70,7 @@ struct RemoteAssetsRepositoryTests {
     @Test("Fetching rates is successful")
     func fetchingRatesIsSuccessful() async throws {
         // Given
-        let repository = RemoteAssetsRepository(networkController: NetworkControllerStub(responseData: SingleRateResponse.fixture(data: .fixture(id: "euro"))))
+        let repository = makeRepository(networkController: NetworkControllerStub(responseData: SingleRateResponse.fixture(data: .fixture(id: "euro"))))
         
         // When
         let rate = try await repository.fetchRate(id: .euro)
@@ -82,7 +82,7 @@ struct RemoteAssetsRepositoryTests {
     @Test("Fetching rates stores rates in repository")
     func fetchingRatesStoresRatesInRepository() async throws {
         // Given
-        let repository = RemoteAssetsRepository(networkController: NetworkControllerStub(responseData: SingleRateResponse.fixture(data: .fixture(id: "euro"))))
+        let repository = makeRepository(networkController: NetworkControllerStub(responseData: SingleRateResponse.fixture(data: .fixture(id: "euro"))))
         
         // When
         _ = try await repository.fetchRate(id: .euro)
@@ -95,7 +95,7 @@ struct RemoteAssetsRepositoryTests {
     func fetchingRatesLocallyWhenTheyHaveBeenAlreadyLoaded() async throws {
         // Given
         let networkStub = NetworkControllerStub(responseData: SingleRateResponse.fixture())
-        let repository = RemoteAssetsRepository(networkController: networkStub)
+        let repository = makeRepository(networkController: networkStub)
         _ = try await repository.fetchRate(id: .euro) // Prefetching
         
         // When
@@ -110,7 +110,7 @@ struct RemoteAssetsRepositoryTests {
     func fetchingRatesFromRemoteForcefully() async throws {
         // Given
         let networkStub = NetworkControllerStub(responseData: SingleRateResponse.fixture())
-        let repository = RemoteAssetsRepository(networkController: networkStub)
+        let repository = makeRepository(networkController: networkStub)
         _ = try await repository.fetchRate(id: .euro) // Prefetching
         
         // When
@@ -125,7 +125,7 @@ struct RemoteAssetsRepositoryTests {
     func fetchingAssetsHappensOnlyOnce() async throws {
         // Given
         let networkStub = NetworkControllerStub(responseData: AssetsResponse.fixture())
-        let repository = RemoteAssetsRepository(networkController: networkStub)
+        let repository = makeRepository(networkController: networkStub)
         
         // When
         async let request1 = repository.fetchAssets()
@@ -143,7 +143,7 @@ struct RemoteAssetsRepositoryTests {
     func fetchingRatesHappensOnlyOnce() async throws {
         // Given
         let networkStub = NetworkControllerStub(responseData: SingleRateResponse.fixture())
-        let repository = RemoteAssetsRepository(networkController: networkStub)
+        let repository = makeRepository(networkController: networkStub)
         
         // When
         async let request1 = repository.fetchRate(id: .euro)
@@ -155,6 +155,36 @@ struct RemoteAssetsRepositoryTests {
         // Then
         #expect(data1 == data2)
         #expect(networkStub.callCount == 1)
+    }
+    
+    @Test("Fetching rates without API Key fails with error")
+    func fetchingRatesWithoutAPIKeyFailsWithError() async throws {
+        // Given
+        let repository = makeRepository(networkController: NetworkControllerStub(responseData: SingleRateResponse.fixture()), secretsManager: .fixture(store: SecretsStoreStub()))
+        
+        // Then
+        await #expect(throws: AssetsError.secretNotAvailable, performing: {
+            // When
+            try await repository.fetchRate(id: .euro)
+        })
+    }
+    
+    @Test("Fetching assets without API Key fails with error")
+    func fetchingAssetsWithoutAPIKeyFailsWithError() async throws {
+        // Given
+        let repository = makeRepository(networkController: NetworkControllerStub(responseData: AssetsResponse.fixture()), secretsManager: .fixture(store: SecretsStoreStub()))
+        
+        // Then
+        await #expect(throws: AssetsError.secretNotAvailable, performing: {
+            // When
+            try await repository.fetchAssets()
+        })
+    }
+    
+    private func makeRepository(networkController: NetworkControllerProtocol,
+                                secretsManager: SecretsManager = .fixture(store: SecretsStoreStub(secrets: [.coinCapApiKey: "test-key".data(using: .utf8)!]))) -> RemoteAssetsRepository {
+        return RemoteAssetsRepository(secretsManager: secretsManager,
+                                      networkController: networkController)
     }
 }
 

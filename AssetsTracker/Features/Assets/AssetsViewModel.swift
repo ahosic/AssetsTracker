@@ -49,6 +49,8 @@ final class AssetsViewModel: ObservableObject {
             
             self.rate = fetchedRate
             self.filteredAssets = applyFilter(on: fetchedAssets)
+        } catch AssetsError.secretNotAvailable {
+            alertItem = .noAPIKeySet
         } catch {
             alertItem = .assetsLoadingFailed
         }

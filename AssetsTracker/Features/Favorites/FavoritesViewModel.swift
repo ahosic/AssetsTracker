@@ -54,6 +54,8 @@ final class FavoritesViewModel: ObservableObject {
             
             let favoriteAssets = assets.filter { favoriteIds.contains($0.id) }
             self.favorites = favoriteAssets
+        } catch AssetsError.secretNotAvailable {
+            alertItem = .noAPIKeySet
         } catch {
             alertItem = .favoritesLoadingFailed
         }
