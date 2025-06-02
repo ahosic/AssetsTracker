@@ -17,6 +17,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		850824D02DEDC1AC00CFDCDE /* license_plist.yml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = license_plist.yml; sourceTree = "<group>"; };
+		850824D12DEDC1AC00CFDCDE /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		85E59C9F2DA01EF7005D494E /* AssetsTracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AssetsTracker.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		85E59CAC2DA01EF8005D494E /* AssetsTrackerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AssetsTrackerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -55,6 +57,8 @@
 		85E59C962DA01EF7005D494E = {
 			isa = PBXGroup;
 			children = (
+				850824D02DEDC1AC00CFDCDE /* license_plist.yml */,
+				850824D12DEDC1AC00CFDCDE /* README.md */,
 				85E59CA12DA01EF7005D494E /* AssetsTracker */,
 				85E59CAF2DA01EF8005D494E /* AssetsTrackerTests */,
 				85E59CA02DA01EF7005D494E /* Products */,
