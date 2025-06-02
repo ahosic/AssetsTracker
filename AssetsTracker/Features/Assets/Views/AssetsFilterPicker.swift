@@ -22,12 +22,16 @@ struct AssetsFilterPicker: View {
                         .fontWeight(.medium)
                         .padding(4)
                 }
-                .foregroundColor(self.selectedFilter == filter ? .white : .black)
-                .tint(self.selectedFilter == filter ? .black : .clear)
+                .foregroundColor(self.selectedFilter == filter ? Color(uiColor: .systemBackground) : .primary)
+                .tint(self.selectedFilter == filter ? .primary : .clear)
                 .buttonStyle(.borderedProminent)
                 .buttonBorderShape(.capsule)
                 .controlSize(.small)
             }
         }
     }
+}
+
+#Preview {
+    AssetsFilterPicker(selectedFilter: .constant(.topBest))
 }
