@@ -9,7 +9,7 @@ import SwiftUI
 
 struct FavoritesView: View {
     
-    @ObservedObject
+    @Bindable
     var viewModel: FavoritesViewModel
     
     var body: some View {

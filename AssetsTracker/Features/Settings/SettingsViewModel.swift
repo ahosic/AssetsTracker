@@ -20,13 +20,12 @@ final class SettingsViewModel {
         }
     }
     
-    var hasPendingChanges = false
-    var isAlreadyLoadedFromSecrets = false
-    
     var alertItem: AlertItem?
     
-    @ObservationIgnored
-    private var secretsManager: SecretsManager
+    private(set) var hasPendingChanges = false
+    
+    private var isAlreadyLoadedFromSecrets = false
+    private let secretsManager: SecretsManager
     
     init(secretsManager: SecretsManager, apiKey: String = "") {
         self.apiKey = apiKey

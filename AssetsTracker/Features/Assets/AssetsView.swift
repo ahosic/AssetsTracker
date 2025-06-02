@@ -9,15 +9,14 @@ import SwiftUI
 
 struct AssetsView: View {
     
-    @StateObject
+    @State
     private var viewModel: AssetsViewModel
     
-    @ObservedObject
     var favoritesViewModel: FavoritesViewModel
     
     init(assetsRepository: AssetsRepository, favoritesViewModel: FavoritesViewModel) {
-        _favoritesViewModel = ObservedObject(wrappedValue: favoritesViewModel)
-        _viewModel = StateObject(wrappedValue: AssetsViewModel(assetsRepository: assetsRepository))
+        self.favoritesViewModel = favoritesViewModel
+        _viewModel = State(wrappedValue: AssetsViewModel(assetsRepository: assetsRepository))
     }
     
     var body: some View {

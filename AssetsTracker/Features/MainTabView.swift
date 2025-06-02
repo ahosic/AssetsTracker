@@ -14,12 +14,12 @@ struct MainTabView: View {
     @Environment(SecretsManager.self)
     private var secretsManager
     
-    @StateObject
+    @State
     var favoritesViewModel: FavoritesViewModel
     
     init(assetsRepository: AssetsRepository) {
         self.assetsRepository = assetsRepository
-        _favoritesViewModel = StateObject(wrappedValue: FavoritesViewModel(assetsRepository: assetsRepository))
+        _favoritesViewModel = State(wrappedValue: FavoritesViewModel(assetsRepository: assetsRepository))
     }
     
     var body: some View {

@@ -7,10 +7,10 @@
 
 import SwiftUI
 
+@Observable
 @MainActor
-final class AssetsViewModel: ObservableObject {
+final class AssetsViewModel {
     
-    @Published
     var selectedFilter: FilterStrategyType {
         didSet {
             Task {
@@ -19,16 +19,10 @@ final class AssetsViewModel: ObservableObject {
         }
     }
     
-    @Published
     var alertItem: AlertItem?
     
-    @Published
     private(set) var filteredAssets: [Asset]
-    
-    @Published
     private(set) var rate: Rate?
-    
-    @Published
     private(set) var isLoading: Bool = false
     
     private let assetsRepository: AssetsRepository

@@ -7,21 +7,15 @@
 
 import SwiftUI
 
+@Observable
 @MainActor
-final class FavoritesViewModel: ObservableObject {
+final class FavoritesViewModel {
     
     static let userDefaultsKey = "favorites"
     
-    @Published
     var alertItem: AlertItem?
-    
-    @Published
     private(set) var favorites: [Asset] = []
-    
-    @Published
     private(set) var rate: Rate?
-    
-    @Published
     private(set) var isLoading = false
     
     private let userDefaults: UserDefaults
