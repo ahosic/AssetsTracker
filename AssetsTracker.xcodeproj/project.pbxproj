@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		85E7D3D42E54B9E900708058 /* Sentry in Frameworks */ = {isa = PBXBuildFile; productRef = 85E7D3D32E54B9E900708058 /* Sentry */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		85E59CAD2DA01EF8005D494E /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -41,6 +45,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				85E7D3D42E54B9E900708058 /* Sentry in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -61,6 +66,7 @@
 				850824D12DEDC1AC00CFDCDE /* README.md */,
 				85E59CA12DA01EF7005D494E /* AssetsTracker */,
 				85E59CAF2DA01EF8005D494E /* AssetsTrackerTests */,
+				85E7D3D22E54B9E900708058 /* Frameworks */,
 				85E59CA02DA01EF7005D494E /* Products */,
 			);
 			sourceTree = "<group>";
@@ -72,6 +78,13 @@
 				85E59CAC2DA01EF8005D494E /* AssetsTrackerTests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		85E7D3D22E54B9E900708058 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -94,6 +107,7 @@
 			);
 			name = AssetsTracker;
 			packageProductDependencies = (
+				85E7D3D32E54B9E900708058 /* Sentry */,
 			);
 			productName = AssetsTracker;
 			productReference = 85E59C9F2DA01EF7005D494E /* AssetsTracker.app */;
@@ -150,6 +164,9 @@
 			);
 			mainGroup = 85E59C962DA01EF7005D494E;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				85E7D3C92E54B89D00708058 /* XCRemoteSwiftPackageReference "sentry-cocoa" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 85E59CA02DA01EF7005D494E /* Products */;
 			projectDirPath = "";
@@ -454,6 +471,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		85E7D3C92E54B89D00708058 /* XCRemoteSwiftPackageReference "sentry-cocoa" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/getsentry/sentry-cocoa.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 8.55.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		85E7D3D32E54B9E900708058 /* Sentry */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 85E7D3C92E54B89D00708058 /* XCRemoteSwiftPackageReference "sentry-cocoa" */;
+			productName = Sentry;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 85E59C972DA01EF7005D494E /* Project object */;
 }

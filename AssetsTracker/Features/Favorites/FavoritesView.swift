@@ -32,7 +32,7 @@ struct FavoritesView: View {
                 .listStyle(.plain)
                 .navigationTitle("Favorites")
                 .navigationDestination(for: Asset.self) { asset in
-                    AssetDetailsView(asset: asset, rate: .fixture())
+                    AssetDetailsView(asset: asset, rate: viewModel.rate)
                         .navigationBarTitleDisplayMode(.inline)
                 }
                 
